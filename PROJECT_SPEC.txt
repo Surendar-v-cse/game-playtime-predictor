@@ -1,0 +1,205 @@
+# Video Game Playtime Predictor — Full Build Specification
+
+## Project Overview
+Build a small full-stack web application that predicts how many hours a
+player will spend on a video game, based on the game's **genre** and
+**price**. The prediction is powered by a machine learning model trained
+on `games_small.csv` (184 popular Steam games).
+
+The app has three parts:
+1. A trained ML model (scikit-learn, saved as `model.pkl`)
+2. A backend REST API (FastAPI) that serves predictions from the model
+3. A frontend web page (HTML/CSS/JS) where users pick a genre and price
+   and see the predicted playtime
+
+---
+
+## 1. Dataset
+
+File: `data/games_small.csv`
+
+Columns:
+| Column | Type | Description |
+|---|---|---|
+| `game` | string | Game title |
+| `genre` | string | One of: Action, RPG, Shooter, Simulation, Adventure, Survival, Strategy, Racing, Sports |
+| `price_usd` | number | Price in USD (0 = free-to-play) |
+| `avg_playtime_hours` | number | Average playtime in hours (this is the prediction target) |
+
+Notes for the model-building step:
+- `genre` must be one-hot encoded before training.
+- Save the exact column order used for one-hot encoding — the backend
+  must reuse this exact order when building feature vectors for new
+  predictions, or predictions will be silently wrong.
+- Consider a log transform on `avg_playtime_hours` if the distribution
+  is skewed (check with a histogram before deciding).
+
+---
+
+## 2. Model Training
+
+- Use scikit-learn.
+- Train at least one baseline model (Linear Regression) and one stronger
+  model (Random Forest Regressor). Compare RMSE and R² on a held-out
+  test split (e.g. 80/20 train/test split).
+- Save the final chosen model AND the list of one-hot-encoded genre
+  columns (in order) to a single file using `joblib`, e.g.:
+  ```python
+  import joblib
+  joblib.dump({"model": model, "genre_columns": genre_columns}, "model.pkl")
+  ```
+- Place `model.pkl` in the `backend/` folder so the API can load it
+  directly.
+
+---
+
+## 3. Backend (FastAPI)
+
+Folder: `backend/`
+
+### Requirements
+- Python 3.10+
+- `fastapi`, `uvicorn`, `scikit-learn`, `joblib`, `pandas`
+- `requirements.txt` listing all of the above with pinned versions
+
+### Endpoints
+
+**`GET /genres`**
+- Returns the list of valid genres (read from the dataset or the saved
+  encoder), so the frontend dropdown always matches what the model was
+  trained on.
+- Response example:
+  ```json
+  { "genres": ["Action", "RPG", "Shooter", "Simulation", "Adventure", "Survival", "Strategy", "Racing", "Sports"] }
+  ```
+
+**`POST /predict`**
+- Request body:
+  ```json
+  { "genre": "RPG", "price_usd": 40 }
+  ```
+- Steps the endpoint must perform:
+  1. Validate that `genre` is one of the known genres (return HTTP 422
+     with a clear error message if not).
+  2. Validate that `price_usd` is a non-negative number.
+  3. Build the feature vector using the SAME one-hot encoding column
+     order that was used during training (loaded from `model.pkl`).
+  4. Run the model's `.predict()` and return the result.
+- Response example:
+  ```json
+  { "predicted_hours": 87.3 }
+  ```
+
+**`GET /health`**
+- Simple endpoint returning `{ "status": "ok" }`, used to confirm the
+  server is running before the frontend tries to call `/predict`.
+
+### CORS
+- Enable CORS (`fastapi.middleware.cors.CORSMiddleware`) allowing
+  requests from the frontend's origin (e.g. `http://localhost:5500` or
+  `http://127.0.0.1:5500`, depending on how the frontend is served).
+- Without this, the browser will silently block frontend requests to
+  the backend — this is the most common integration bug in this kind
+  of project, so verify it explicitly.
+
+### Running the server
+- `uvicorn main:app --reload --port 8000`
+- Confirm `http://localhost:8000/docs` (FastAPI's auto-generated Swagger
+  UI) loads and shows both endpoints — use this to test `/predict`
+  manually before wiring up the frontend.
+
+---
+
+## 4. Frontend
+
+Folder: `frontend/`
+
+### Tech
+- Plain HTML, CSS, and vanilla JavaScript (`fetch` for API calls) is
+  sufficient for this project. No framework required.
+
+### Pages / Layout
+Single page (`index.html`) with:
+1. **Header** — app title ("Video Game Playtime Predictor") and a
+   one-line description of what it does.
+2. **Prediction form**:
+   - Genre dropdown — populated dynamically from `GET /genres` on page
+     load (not hardcoded, so it always matches the backend).
+   - Price input — numeric, with a minimum of 0, step of 1.
+   - "Predict" button.
+3. **Result display area**:
+   - Shows the predicted hours after the button is clicked.
+   - Shows a loading state while the request is in flight.
+   - Shows a clear error message if the request fails (server down,
+     invalid input, etc.) — never fail silently.
+4. **Optional — comparison chart** (nice-to-have, see UI/UX section):
+   - A small bar chart showing average playtime by genre from the
+     dataset, for context around the prediction.
+
+### API integration
+- Backend base URL should be a single JS constant (e.g.
+  `const API_BASE = "http://localhost:8000";`) so it's easy to change
+  later, e.g. when deploying.
+- On page load: `fetch(`${API_BASE}/genres`)` → populate dropdown.
+- On "Predict" click: `POST` to `${API_BASE}/predict` with
+  `{ genre, price_usd }` as JSON, `Content-Type: application/json`.
+- Handle both success and error responses (`try/catch` around the
+  fetch, check `response.ok`).
+
+---
+
+## 5. UI/UX Requirements
+
+- **Clarity first**: the form should be understandable in 2 seconds —
+  a single genre dropdown, a single price field, one clear button.
+- **Immediate feedback**: disable the Predict button and show a loading
+  spinner/text while waiting for the API response, so users know
+  something is happening.
+- **Readable result**: display the predicted hours in large, prominent
+  text (e.g. "≈ 87 hours"), not buried in a paragraph.
+- **Sensible defaults**: pre-select the first genre and a reasonable
+  default price (e.g. 20) so the form isn't empty on load.
+- **Responsive layout**: form and result should stack cleanly on a
+  mobile-width screen, not just desktop.
+- **Accessible basics**: labels tied to inputs (`<label for="...">`),
+  sufficient color contrast, button has a visible focus state.
+- **Honest framing**: include a short note near the result such as
+  "Prediction based on a small dataset of 184 popular games — treat as
+  an estimate, not a guarantee." This keeps the project intellectually
+  honest, which matters for a data science project specifically.
+- **Visual style**: clean, modern, minimal — a card-style form on a
+  neutral background, one accent color for the button/result. Avoid
+  clutter; this is a focused single-purpose tool, not a dashboard.
+
+---
+
+## 6. Folder Structure (target)
+
+```
+game-playtime-predictor/
+├── data/
+│   └── games_small.csv
+├── backend/
+│   ├── main.py
+│   ├── train_model.py
+│   ├── model.pkl
+│   └── requirements.txt
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+└── README.md
+```
+
+---
+
+## 7. Definition of Done
+
+- [ ] Model trained, evaluated (RMSE/R² reported), and saved as `model.pkl`
+- [ ] FastAPI backend running locally with `/genres`, `/predict`, `/health`
+- [ ] Swagger docs at `/docs` working and manually tested
+- [ ] Frontend loads genres dynamically from the backend
+- [ ] Frontend successfully gets and displays a prediction end-to-end
+- [ ] CORS confirmed working (no browser console errors)
+- [ ] Error states handled gracefully on the frontend
+- [ ] UI is clean, responsive, and includes the "small dataset" honesty note

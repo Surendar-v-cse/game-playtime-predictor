@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Game Playtime Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-badge">🎮 ML Playtime Predictor</div>
+            <h1>Video Game Playtime Predictor</h1>
+            <p class="subtitle">Estimate player playtime hours based on genre and price, powered by Machine Learning trained on 184 popular Steam games.</p>
+        </header>
+
+        <!-- Main Content Layout (Form + Result + Bar Chart) -->
+        <div class="content-grid">
+            <!-- Left Column: Prediction Form & Result -->
+            <main class="main-card">
+                <form id="prediction-form" novalidate>
+                    <!-- Genre Field -->
+                    <div class="form-group">
+                        <label for="genre-select">Game Genre</label>
+                        <div class="select-wrapper">
+                            <select id="genre-select" name="genre" required>
+                                <option value="" disabled selected>Loading genres...</option>
+                            </select>
+                        </div>
+                        <span class="field-hint">Dynamically loaded from backend ML model</span>
+                    </div>
+
+                    <!-- Price Field -->
+                    <div class="form-group">
+                        <label for="price-input">Price (USD)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input 
+                                type="number" 
+                                id="price-input" 
+                                name="price_usd" 
+                                min="0" 
+                                step="1" 
+                                value="20" 
+                                placeholder="0" 
+                                required
+                            >
+                        </div>
+                        <span class="field-hint">Enter 0 for free-to-play titles</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="predict-btn" class="btn-primary">
+                        <span class="btn-text">Predict Playtime</span>
+                        <span class="btn-spinner hidden" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <!-- Error State Alert -->
+                <div id="error-alert" class="alert alert-error hidden" role="alert">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <strong class="alert-title">Error</strong>
+                        <p id="error-message" class="alert-desc">An unexpected error occurred.</p>
+                    </div>
+                </div>
+
+                <!-- Prediction Result Area -->
+                <div id="result-container" class="result-container hidden" aria-live="polite">
+                    <div class="result-card">
+                        <span class="result-badge">Predicted Playtime</span>
+                        <div class="result-value-wrapper">
+                            <span class="approx-symbol">≈</span>
+                            <span id="predicted-hours" class="result-value">0</span>
+                            <span class="result-unit">hours</span>
+                        </div>
+                        <p id="result-summary" class="result-summary">Expected playtime for a $20 RPG</p>
+                        
+                        <!-- Intellectual Honesty Note -->
+                        <div class="honesty-note">
+                            <span class="note-icon">ℹ️</span>
+                            <p>Prediction based on a small dataset of 184 popular games — treat as an estimate, not a guarantee.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Column: Average Playtime by Genre Bar Chart -->
+            <aside class="chart-card">
+                <div class="chart-header">
+                    <h2>Average Playtime by Genre</h2>
+                    <p class="chart-subtitle">Benchmark data computed from <code>games_small.csv</code> (184 games)</p>
+                </div>
+
+                <!-- Bar Chart Container -->
+                <div class="bar-chart" id="genre-bar-chart" role="region" aria-label="Average playtime by genre bar chart">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot default-dot"></span>
+                        <span>Dataset Average</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot active-dot"></span>
+                        <span>Selected / Active Genre</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by <strong>FastAPI</strong> & <strong>Scikit-Learn</strong> (Random Forest Regressor) • Backend: <code>http://localhost:8000</code></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

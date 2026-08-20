@@ -1,0 +1,185 @@
+game,genre,price_usd,avg_playtime_hours
+Counter-Strike 2,Shooter,0,450
+Dota 2,Strategy,0,700
+PUBG: BATTLEGROUNDS,Shooter,0,220
+Apex Legends,Shooter,0,180
+Team Fortress 2,Shooter,0,300
+Warframe,Action,0,260
+Destiny 2,Shooter,0,210
+Path of Exile,RPG,0,320
+War Thunder,Simulation,0,190
+Rust,Survival,20,240
+Grand Theft Auto V,Action,15,120
+Grand Theft Auto: San Andreas,Action,10,60
+Red Dead Redemption 2,Action,60,95
+Elden Ring,RPG,60,110
+Dark Souls III,RPG,40,85
+Sekiro: Shadows Die Twice,Action,60,45
+The Witcher 3: Wild Hunt,RPG,40,120
+Cyberpunk 2077,RPG,60,80
+Stardew Valley,Simulation,15,150
+Terraria,Adventure,10,140
+Minecraft,Simulation,27,300
+Hollow Knight,Adventure,15,60
+Hades,Action,25,55
+Celeste,Adventure,20,25
+Ori and the Blind Forest,Adventure,20,15
+Ori and the Will of the Wisps,Adventure,25,18
+Portal 2,Adventure,10,15
+Half-Life 2,Shooter,10,20
+Half-Life: Alyx,Shooter,60,15
+DOOM Eternal,Shooter,40,25
+DOOM (2016),Shooter,20,20
+Left 4 Dead 2,Shooter,10,50
+Payday 2,Shooter,10,90
+Borderlands 3,Shooter,60,60
+Borderlands 2,Shooter,20,55
+Sid Meier's Civilization VI,Strategy,60,180
+Sid Meier's Civilization V,Strategy,30,150
+Age of Empires II: Definitive Edition,Strategy,20,110
+Age of Empires IV,Strategy,60,80
+Total War: WARHAMMER III,Strategy,60,140
+Crusader Kings III,Strategy,50,220
+Europa Universalis IV,Strategy,40,250
+Stellaris,Strategy,40,200
+Cities: Skylines,Simulation,30,150
+Cities: Skylines II,Simulation,50,90
+Farming Simulator 22,Simulation,40,110
+Euro Truck Simulator 2,Simulation,20,180
+American Truck Simulator,Simulation,20,120
+Microsoft Flight Simulator,Simulation,60,90
+The Sims 4,Simulation,0,200
+RimWorld,Simulation,35,250
+Factorio,Simulation,35,300
+Satisfactory,Simulation,30,220
+Two Point Hospital,Simulation,35,60
+Planet Coaster,Simulation,45,90
+Kerbal Space Program,Simulation,40,140
+Slay the Spire,RPG,25,60
+Divinity: Original Sin 2,RPG,45,110
+Baldur's Gate 3,RPG,60,140
+Disco Elysium,RPG,40,30
+Persona 5 Royal,RPG,60,80
+NieR:Automata,RPG,40,50
+Monster Hunter: World,RPG,30,150
+Monster Hunter Rise,RPG,40,110
+Dead Cells,Action,25,40
+Vampire Survivors,Action,5,50
+Risk of Rain 2,Action,25,60
+Deep Rock Galactic,Action,30,110
+It Takes Two,Adventure,40,15
+A Way Out,Adventure,30,10
+Portal,Adventure,10,7
+Inside,Adventure,15,4
+Limbo,Adventure,10,4
+Undertale,RPG,10,15
+Cuphead,Action,20,10
+Katana ZERO,Action,15,6
+Hotline Miami,Action,10,8
+Hotline Miami 2: Wrong Number,Action,10,10
+The Forest,Survival,20,60
+Sons of the Forest,Survival,30,80
+Green Hell,Survival,25,70
+Subnautica,Survival,30,60
+Subnautica: Below Zero,Survival,30,40
+DayZ,Survival,45,180
+ARK: Survival Evolved,Survival,25,220
+ARK: Survival Ascended,Survival,45,150
+Valheim,Survival,20,180
+Conan Exiles,Survival,40,150
+7 Days to Die,Survival,25,190
+Don't Starve Together,Survival,15,140
+Raft,Survival,20,60
+Fallout 4,RPG,20,100
+Fallout: New Vegas,RPG,10,90
+The Elder Scrolls V: Skyrim,RPG,20,150
+The Elder Scrolls Online,RPG,20,250
+Divinity: Original Sin,RPG,35,90
+Pillars of Eternity,RPG,40,70
+Wasteland 3,RPG,50,60
+Rocket League,Sports,0,220
+FIFA 23,Sports,60,80
+eFootball,Sports,0,60
+Football Manager 2024,Sports,60,300
+NBA 2K24,Sports,60,90
+Golf With Your Friends,Sports,15,25
+PGA Tour 2K23,Sports,60,40
+Trackmania,Racing,10,90
+Forza Horizon 5,Racing,60,70
+Assetto Corsa,Racing,30,100
+Assetto Corsa Competizione,Racing,40,80
+BeamNG.drive,Racing,25,120
+Dirt Rally 2.0,Racing,35,60
+Need for Speed Heat,Racing,60,30
+F1 24,Racing,70,60
+Human: Fall Flat,Adventure,15,20
+Fall Guys,Action,0,25
+Among Us,Action,5,40
+Phasmophobia,Survival,14,60
+Lethal Company,Survival,10,80
+Dead by Daylight,Action,20,150
+Escape from Tarkov,Shooter,45,300
+Insurgency: Sandstorm,Shooter,30,90
+Squad,Shooter,40,150
+Hell Let Loose,Shooter,35,90
+Battlefield 2042,Shooter,30,50
+Call of Duty: Modern Warfare II,Shooter,70,60
+World of Warships,Simulation,0,150
+World of Tanks,Simulation,0,180
+War Robots,Action,0,110
+Chivalry 2,Action,30,45
+Mordhau,Action,30,60
+For Honor,Action,15,80
+Star Wars Jedi: Fallen Order,Action,40,25
+Star Wars Jedi: Survivor,Action,70,30
+God of War,Action,50,35
+Marvel's Spider-Man Remastered,Action,60,25
+Marvel's Guardians of the Galaxy,Action,60,20
+Resident Evil 4 (2023),Action,60,20
+Resident Evil Village,Action,30,15
+Resident Evil 2 Remake,Action,30,12
+Dying Light 2,Action,60,55
+Dying Light,Action,20,45
+Days Gone,Action,40,40
+The Last of Us Part I,Action,60,20
+Metro Exodus,Shooter,20,25
+Metro: Last Light Redux,Shooter,15,12
+Wolfenstein: The New Order,Shooter,20,12
+Titanfall 2,Shooter,20,15
+Just Cause 3,Action,20,25
+Just Cause 4,Action,30,25
+Watch Dogs 2,Action,30,25
+Watch Dogs: Legion,Action,30,25
+Assassin's Creed Odyssey,RPG,40,100
+Assassin's Creed Valhalla,RPG,50,110
+Assassin's Creed Origins,RPG,40,60
+Far Cry 5,Shooter,30,35
+Far Cry 6,Shooter,40,40
+Ghost of Tsushima Director's Cut,Action,60,50
+Hogwarts Legacy,RPG,60,45
+Diablo IV,RPG,70,90
+Diablo III,RPG,20,80
+Path of Exile 2,RPG,30,150
+Lost Ark,RPG,0,250
+Genshin Impact,RPG,0,300
+Palworld,Survival,30,120
+No Man's Sky,Simulation,60,110
+Kenshi,RPG,30,180
+Mount & Blade II: Bannerlord,RPG,50,150
+Space Engineers,Simulation,20,150
+Cattle and Crops,Simulation,35,50
+House Flipper,Simulation,20,25
+PowerWash Simulator,Simulation,20,40
+Goat Simulator 3,Simulation,30,10
+Job Simulator,Simulation,20,6
+Untitled Goose Game,Adventure,20,4
+A Short Hike,Adventure,8,3
+Journey,Adventure,15,3
+Firewatch,Adventure,15,4
+What Remains of Edith Finch,Adventure,20,3
+Gris,Adventure,17,4
+The Stanley Parable,Adventure,15,3
+Return of the Obra Dinn,Adventure,20,10
+Outer Wilds,Adventure,25,15
+Kingdom Come: Deliverance,RPG,20,90
+Kingdom Come: Deliverance II,RPG,60,100

@@ -53,6 +53,23 @@
                         <span class="field-hint">Enter 0 for free-to-play titles</span>
                     </div>
 
+                    <!-- API Key Field (Optional / Environment Protected) -->
+                    <div class="form-group" id="api-key-group">
+                        <label for="api-key-input">
+                            API Key <span class="badge-optional">Optional</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="api-key-input" 
+                                name="api_key" 
+                                placeholder="Enter X-API-Key if required by server"
+                                autocomplete="off"
+                            >
+                        </div>
+                        <span class="field-hint">Used when server enforces <code>API_KEY</code> authentication</span>
+                    </div>
+
                     <!-- Submit Button -->
                     <button type="submit" id="predict-btn" class="btn-primary">
                         <span class="btn-text">Predict Playtime</span>
@@ -116,7 +133,7 @@
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>Powered by <strong>FastAPI</strong> & <strong>Scikit-Learn</strong> (Random Forest Regressor) • Backend: <code>http://localhost:8000</code></p>
+            <p>Powered by <strong>FastAPI</strong> & <strong>Scikit-Learn</strong> (Random Forest Regressor) • <span id="backend-status-text">Connecting to backend...</span></p>
         </footer>
     </div>
 

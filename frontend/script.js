@@ -1,5 +1,9 @@
-// Backend API Base URL
-const API_BASE = "http://localhost:8000";
+// Dynamic Backend API Base URL
+// When served through FastAPI (Render or localhost:8000), use relative path ""
+// Fallback to "http://localhost:8000" if opened via standalone static server (e.g. port 5500) or file://
+const API_BASE = (window.location.protocol === "file:" || window.location.port === "5500" || window.location.port === "3000")
+    ? "http://localhost:8000"
+    : "";
 
 // Benchmark Dataset Averages from data/games_small.csv (184 games)
 const GENRE_BENCHMARKS = [
@@ -20,6 +24,7 @@ const MAX_CHART_HOURS = 240.0;
 // DOM Elements
 const genreSelect = document.getElementById("genre-select");
 const priceInput = document.getElementById("price-input");
+const apiKeyInput = document.getElementById("api-key-input");
 const form = document.getElementById("prediction-form");
 const predictBtn = document.getElementById("predict-btn");
 const btnText = predictBtn.querySelector(".btn-text");
@@ -32,6 +37,27 @@ const resultSummaryEl = document.getElementById("result-summary");
 const errorAlert = document.getElementById("error-alert");
 const errorMessageEl = document.getElementById("error-message");
 const barChartContainer = document.getElementById("genre-bar-chart");
+const backendStatusText = document.getElementById("backend-status-text");
+
+/**
+ * Load saved API key from localStorage if available
+ */
+function initApiKey() {
+    if (apiKeyInput) {
+        const savedKey = localStorage.getItem("game_predictor_api_key");
+        if (savedKey) {
+            apiKeyInput.value = savedKey;
+        }
+        apiKeyInput.addEventListener("input", (e) => {
+            const val = e.target.value.trim();
+            if (val) {
+                localStorage.setItem("game_predictor_api_key", val);
+            } else {
+                localStorage.removeItem("game_predictor_api_key");
+            }
+        });
+    }
+}
 
 /**
  * Show error alert with a customized message
@@ -145,13 +171,30 @@ function highlightGenreInChart(genre) {
 }
 
 /**
- * Load genres dynamically from GET /genres on startup
+ * Load health status and genres dynamically from backend on startup
  */
-async function loadGenres() {
+async function loadGenresAndHealth() {
     try {
         genreSelect.disabled = true;
         hideError();
         
+        // 1. Health probe
+        try {
+            const healthRes = await fetch(`${API_BASE}/health`);
+            if (healthRes.ok) {
+                const healthData = await healthRes.json();
+                if (backendStatusText) {
+                    const authTag = healthData.api_key_required ? " (API Key Protected)" : " (Connected)";
+                    backendStatusText.innerHTML = `Backend: <code>${API_BASE || window.location.origin}</code>${authTag}`;
+                }
+            }
+        } catch {
+            if (backendStatusText) {
+                backendStatusText.innerHTML = `Backend: <code>${API_BASE || window.location.origin}</code> (Offline)`;
+            }
+        }
+        
+        // 2. Fetch genres
         const response = await fetch(`${API_BASE}/genres`);
         if (!response.ok) {
             throw new Error(`Server returned ${response.status}: ${response.statusText}`);
@@ -186,7 +229,7 @@ async function loadGenres() {
         genreSelect.innerHTML = '<option value="" disabled selected>Failed to load genres</option>';
         genreSelect.disabled = true;
         showError(
-            `Could not connect to backend at ${API_BASE}/genres. Please ensure the FastAPI server is running.`
+            `Could not connect to backend at ${API_BASE || window.location.origin}/genres. Please ensure the FastAPI server is running.`
         );
     }
 }
@@ -201,6 +244,7 @@ async function handlePredictSubmit(event) {
 
     const selectedGenre = genreSelect.value;
     const priceValue = parseFloat(priceInput.value);
+    const apiKey = apiKeyInput ? apiKeyInput.value.trim() : "";
 
     // Client-side validation
     if (!selectedGenre) {
@@ -216,11 +260,16 @@ async function handlePredictSubmit(event) {
     setLoading(true);
 
     try {
+        const headers = {
+            "Content-Type": "application/json"
+        };
+        if (apiKey) {
+            headers["X-API-Key"] = apiKey;
+        }
+
         const response = await fetch(`${API_BASE}/predict`, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: headers,
             body: JSON.stringify({
                 genre: selectedGenre,
                 price_usd: priceValue
@@ -231,7 +280,9 @@ async function handlePredictSubmit(event) {
 
         if (!response.ok) {
             let errorDetail = "Failed to calculate prediction.";
-            if (data && data.detail) {
+            if (response.status === 401) {
+                errorDetail = "Unauthorized: A valid API Key is required to use this endpoint. Please enter your X-API-Key.";
+            } else if (data && data.detail) {
                 if (Array.isArray(data.detail)) {
                     errorDetail = data.detail.map(d => d.msg || JSON.stringify(d)).join(", ");
                 } else {
@@ -246,7 +297,7 @@ async function handlePredictSubmit(event) {
         showResult(hours, selectedGenre, priceValue);
     } catch (err) {
         if (err.name === "TypeError" && err.message.includes("fetch")) {
-            showError(`Network Error: Unable to reach backend server at ${API_BASE}. Make sure the FastAPI service is active.`);
+            showError(`Network Error: Unable to reach backend server at ${API_BASE || window.location.origin}. Make sure the FastAPI service is active.`);
         } else {
             showError(err.message || "An unexpected error occurred while predicting playtime.");
         }
@@ -257,8 +308,9 @@ async function handlePredictSubmit(event) {
 
 // Attach event listeners
 document.addEventListener("DOMContentLoaded", () => {
+    initApiKey();
     renderBarChart();
-    loadGenres();
+    loadGenresAndHealth();
     
     // Listen for genre dropdown changes to update bar chart highlight in real-time
     genreSelect.addEventListener("change", (e) => {

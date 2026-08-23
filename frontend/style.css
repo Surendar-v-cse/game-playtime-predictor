@@ -151,7 +151,9 @@ body {
 }
 
 select,
-input[type="number"] {
+input[type="number"],
+input[type="password"],
+input[type="text"] {
     width: 100%;
     padding: 12px 14px;
     font-size: 1rem;
@@ -162,6 +164,18 @@ input[type="number"] {
     border-radius: var(--radius-md);
     outline: none;
     transition: all 0.2s ease;
+}
+
+.badge-optional {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-subtle);
+    background: rgba(148, 163, 184, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
 }
 
 select {
@@ -182,12 +196,14 @@ select {
     pointer-events: none;
 }
 
-.input-wrapper input {
+.input-wrapper input[type="number"] {
     padding-left: 30px;
 }
 
 select:focus,
-input[type="number"]:focus {
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
     border-color: var(--border-focus);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
 }
